@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09 జూన్ కరెంట్ అఫైర్స్ టెస్ట్</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f7fb;
+padding:15px;
+}
+
+.quiz-container{
+max-width:800px;
+margin:auto;
+background:#fff;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+.thumbnail{
+width:100%;
+display:block;
+}
+
+.logo{
+width:100px;
+height:100px;
+object-fit:contain;
+display:block;
+margin:15px auto 5px;
+}
+
+.quiz-title{
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:#0d47a1;
+padding:10px;
+}
+
+.student-box{
+padding:15px;
+}
+
+.student-box input{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+}
+
+.start-btn{
+width:100%;
+padding:12px;
+margin-top:10px;
+background:#0d47a1;
+color:#fff;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+
+.progress-wrap{
+padding:15px;
+display:none;
+}
+
+.progress{
+width:100%;
+height:20px;
+background:#ddd;
+border-radius:30px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:#4caf50;
+transition:.4s;
+}
+
+.quiz-area{
+padding:15px;
+display:none;
+}
+
+.question{
+font-size:22px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.option{
+background:#f2f2f2;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+.option:hover{
+background:#dbeafe;
+}
+
+.result{
+display:none;
+padding:20px;
+text-align:center;
+}
+
+.result h2{
+margin-bottom:15px;
+}
+
+.result p{
+margin:8px 0;
+font-size:18px;
+}
+
+.share-btn{
+background:#25D366;
+color:#fff;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.restart-btn{
+background:#0d47a1;
+color:#fff;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+margin-top:10px;
+}
+
+@media(max-width:600px){
+.quiz-title{
+font-size:22px;
+}
+
+.question{
+font-size:18px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<!-- Thumbnail URL ఇక్కడ పెట్టాలి -->
+<img src="THUMBNAIL_URL_HERE" class="thumbnail">
+
+<!-- Logo URL ఇక్కడ పెట్టాలి -->
+<img src="LOGO_URL_HERE" class="logo">
+
+<div class="quiz-title">
+09 జూన్ కరెంట్ అఫైర్స్ టెస్ట్
+</div>
+
+<div class="student-box" id="startBox">
+<input type="text" id="studentName" placeholder="మీ పేరు నమోదు చేయండి">
+<button class="start-btn" onclick="startQuiz()">
+టెస్ట్ ప్రారంభించండి
+</button>
+</div>
+
+<div class="progress-wrap" id="progressWrap">
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
+
+<div class="quiz-area" id="quizArea"></div>
+
+<div class="result" id="resultBox"></div>
+
+</div>
+
+<script>
+
+const quizData = [
+
+{
+q:"1. భారతదేశపు రాజధాని ఏది ?",
+options:[
+"ముంబై",
+"న్యూఢిల్లీ",
+"బెంగళూరు",
+"కాశ్మీర్"
+],
+answer:"న్యూఢిల్లీ"
+},
+
+{
+q:"2. భారత జాతీయ జెండాలో ఎన్ని రంగులు ఉంటాయి?",
+options:[
+"2",
+"3",
+"4",
+"5"
+],
+answer:"3"
+},
+
+{
+q:"3. భారతదేశపు జాతీయ పక్షి ఏది?",
+options:[
+"నెమలి",
+"పావురం",
+"కాకి",
+"గరుత్మంతుడు"
+],
+answer:"నెమలి"
+},
+
+{
+q:"4. ప్రపంచంలో అతిపెద్ద సముద్రం ఏది?",
+options:[
+"అట్లాంటిక్",
+"పసిఫిక్",
+"ఇండియన్",
+"ఆర్కిటిక్"
+],
+answer:"పసిఫిక్"
+},
+
+{
+q:"5. తెలంగాణ రాజధాని ఏది?",
+options:[
+"వరంగల్",
+"ఖమ్మం",
+"హైదరాబాద్",
+"నిజామాబాద్"
+],
+answer:"హైదరాబాద్"
+},
+  {
+q:"6. భారతదేశపు జాతీయ గీతం ఏది?",
+options:[
+"వందే మాతరం",
+"జన గణ మన",
+"సారే జహా సే అచ్చా",
+"మా తెలుగు తల్లికి"
+],
+answer:"జన గణ మన"
+},
+
+{
+q:"7. సూర్యుడు ఏ దిశలో ఉదయిస్తాడు?",
+options:[
+"పడమర",
+"ఉత్తరం",
+"తూర్పు",
+"దక్షిణం"
+],
+answer:"తూర్పు"
+},
+
+{
+q:"8. భారతదేశపు కరెన్సీ ఏది?",
+options:[
+"డాలర్",
+"రూపాయి",
+"యూరో",
+"యెన్"
+],
+answer:"రూపాయి"
+},
+
+{
+q:"9. కంప్యూటర్ మెదడు అని దేనిని అంటారు?",
+options:[
+"మానిటర్",
+"కీబోర్డ్",
+"CPU",
+"మౌస్"
+],
+answer:"CPU"
+},
+
+{
+q:"10. ఆంధ్రప్రదేశ్ రాజధాని ఏది?",
+options:[
+"విజయవాడ",
+"అమరావతి",
+"తిరుపతి",
+"విశాఖపట్నం"
+],
+answer:"అమరావతి"
+}
+
+];
+  let currentQuestion = 0;
+let score = 0;
+let studentName = "";
+
+function startQuiz(){
+
+studentName =
+document.getElementById("studentName").value;
+
+if(studentName==""){
+alert("దయచేసి మీ పేరు నమోదు చేయండి");
+return;
+}
+
+document.getElementById("startBox").style.display="none";
+document.getElementById("progressWrap").style.display="block";
+document.getElementById("quizArea").style.display="block";
+
+loadQuestion();
+}
+
+function loadQuestion(){
+
+let q = quizData[currentQuestion];
+
+let html =
+'<div class="question">'+q.q+'</div>';
+
+q.options.forEach(function(opt){
+
+html +=
+'<div class="option" onclick="checkAnswer(`'+
+opt+
+'`)">'+
+opt+
+'</div>';
+
+});
+
+document.getElementById("quizArea").innerHTML = html;
+
+let progress =
+(currentQuestion / quizData.length) * 100;
+
+document.getElementById("progressBar").style.width =
+progress + "%";
+}
+
+function checkAnswer(selected){
+
+if(
+selected ===
+quizData[currentQuestion].answer
+){
+score++;
+}
+
+currentQuestion++;
+
+if(currentQuestion < quizData.length){
+loadQuestion();
+}else{
+showResult();
+}
+
+}
+
+function getRank(score){
+
+if(score >= 9){
+return "🏆 A+ Rank";
+}
+
+if(score >= 7){
+return "🥇 A Rank";
+}
+
+if(score >= 5){
+return "🥈 B Rank";
+}
+
+return "🥉 Improvement Needed";
+
+}
+
+function showResult(){
+
+document.getElementById("quizArea").style.display="none";
+
+document.getElementById("progressBar").style.width =
+"100%";
+
+let percent =
+Math.round(
+(score / quizData.length) * 100
+);
+
+let rank = getRank(score);
+
+let msg =
+"🎓 09 జూన్ కరెంట్ అఫైర్స్ టెస్ట్%0A"+
+"👤 విద్యార్థి: "+studentName+"%0A"+
+"✅ స్కోర్: "+score+"/10%0A"+
+"📊 శాతం: "+percent+"%%0A"+
+"🏅 Rank: "+rank;
+
+document.getElementById("resultBox").style.display =
+"block";
+
+document.getElementById("resultBox").innerHTML =
+
+'<h2>టెస్ట్ పూర్తయింది</h2>'+
+
+'<p><b>విద్యార్థి:</b> '+
+studentName+
+'</p>'+
+
+'<p><b>స్కోర్:</b> '+
+score+
+'/10</p>'+
+
+'<p><b>శాతం:</b> '+
+percent+
+'%</p>'+
+
+'<p><b>ర్యాంక్:</b> '+
+rank+
+'</p>'+
+
+'<a href="https://wa.me/?text='+
+msg+
+'" target="_blank">'+
+
+'<button class="share-btn">'+
+'WhatsApp లో షేర్ చేయండి'+
+'</button></a><br><br>'+
+
+'<button class="restart-btn" onclick="location.reload()">'+
+'మళ్లీ టెస్ట్ రాయండి'+
+'</button>';
+
+}
+
+</script>
+
+</body>
+</html>
